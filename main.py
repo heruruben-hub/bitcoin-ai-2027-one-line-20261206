@@ -24,6 +24,9 @@ def main() -> int:
     if "\n" in line or "\r" in line:
         print("error: line must be a single line", file=sys.stderr)
         return 1
+    if line != " ".join(line.split()):
+        print("error: line must use single spaces", file=sys.stderr)
+        return 1
 
     parent = os.path.dirname(OUTPUT_PATH)
     if parent:
